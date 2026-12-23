@@ -1,0 +1,100 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18789,
+    "auth": {
+      "mode": "token"
+    }
+  },
+  "models": {
+    "providers": {
+      "local": {
+        "baseUrl": "${AGENTOPS_MODEL_URL}",
+        "apiKey": "local",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "google/gemma-4-12b-qat",
+            "name": "Gemma 4 12B (local)",
+            "contextWindow": 65536,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "local/google/gemma-4-12b-qat"
+      },
+      "skipBootstrap": true,
+      "thinkingDefault": "off",
+      "models": {
+        "local/google/gemma-4-12b-qat": {
+          "params": {
+            "temperature": 0.2
+          }
+        }
+      }
+    },
+    "entries": {
+      "ops": {
+        "workspace": "${AGENTOPS_HOME}/workspace",
+        "tools": {
+          "allow": [
+            "sova-agentops"
+          ]
+        },
+        "identity": {
+          "name": "SOVA AgentOps"
+        }
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "sova-agentops"
+    ],
+    "load": {
+      "paths": [
+        "${AGENTOPS_HOME}/sova-agentops"
+      ]
+    },
+    "entries": {
+      "sova-agentops": {
+        "enabled": true,
+        "config": {
+          "agentId": "ops",
+          "stateDir": "${AGENTOPS_HOME}/evidence",
+          "reportProject": "Operations Control",
+          "team": [
+            "Noura S.",
+            "Omar K.",
+            "Layla A.",
+            "Bandar M.",
+            "Tariq H."
+          ],
+          "projectClass": {
+            "Workshop Equipment": "internal",
+            "Supply and Logistics": "internal",
+            "Customer Orders": "customer",
+            "Safety and Compliance": "safety"
+          }
+        },
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      }
+    }
+  },
+  "tools": {
+    "toolSearch": false
+  },
+  "ui": {
+    "prefs": {
+      "themeMode": "light"
+    }
+  }
+}

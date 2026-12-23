@@ -1,0 +1,158 @@
+{
+  "id": "sova-agentops",
+  "name": "SOVA AgentOps",
+  "description": "Role agents for Odoo under a policy kernel: allow, ask a person, or deny, before every write.",
+  "version": "0.1.0",
+  "activation": {
+    "onStartup": true
+  },
+  "skills": [
+    "./skills"
+  ],
+  "contracts": {
+    "tools": [
+      "ops_scan_overdue",
+      "ops_reschedule",
+      "ops_reassign",
+      "ops_leave_open",
+      "ops_cancel",
+      "ops_publish_report",
+      "care_next",
+      "care_draft_message",
+      "grc_next",
+      "grc_raise_finding",
+      "board_facts",
+      "board_publish_report",
+      "company_policy",
+      "my_work",
+      "pay_next",
+      "pay_close_run",
+      "buy_next",
+      "buy_draft_message",
+      "my_role",
+      "pay_decide"
+    ]
+  },
+  "toolMetadata": {
+    "ops_scan_overdue": {
+      "replaySafe": true
+    },
+    "ops_reschedule": {
+      "sideEffecting": true
+    },
+    "ops_reassign": {
+      "sideEffecting": true
+    },
+    "ops_leave_open": {
+      "sideEffecting": true
+    },
+    "ops_cancel": {
+      "sideEffecting": true
+    },
+    "ops_publish_report": {
+      "sideEffecting": true
+    },
+    "care_next": {
+      "replaySafe": true
+    },
+    "grc_next": {
+      "replaySafe": true
+    },
+    "board_facts": {
+      "replaySafe": true
+    },
+    "care_draft_message": {
+      "sideEffecting": true
+    },
+    "grc_raise_finding": {
+      "sideEffecting": true
+    },
+    "board_publish_report": {
+      "sideEffecting": true
+    },
+    "company_policy": {
+      "replaySafe": true
+    },
+    "my_work": {
+      "replaySafe": true
+    },
+    "pay_next": {
+      "replaySafe": true
+    },
+    "pay_close_run": {
+      "sideEffecting": true
+    },
+    "buy_next": {
+      "replaySafe": true
+    },
+    "buy_draft_message": {
+      "sideEffecting": true
+    },
+    "my_role": {
+      "replaySafe": true
+    },
+    "pay_decide": {
+      "sideEffecting": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "default": "ops"
+      },
+      "stateDir": {
+        "type": "string"
+      },
+      "reportProject": {
+        "type": "string",
+        "default": "Operations Control"
+      },
+      "trace": {
+        "type": "boolean",
+        "default": false
+      },
+      "team": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "projectClass": {
+        "type": "object",
+        "additionalProperties": {
+          "enum": [
+            "internal",
+            "customer",
+            "safety"
+          ]
+        }
+      },
+      "roles": {
+        "type": "boolean",
+        "default": false,
+        "description": "Bind every agent to a role profile in Odoo and hand work from role to role"
+      },
+      "workflow": {
+        "type": "string",
+        "enum": [
+          "operations",
+          "payments"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "id": "tuwaiq",
+      "name": "Tuwaiq AI by SOVENTRA",
+      "description": "Tuwaiq green on SOVENTRA navy and soft blue-white, for work under a policy kernel.",
+      "source": "themes/tuwaiq.json",
+      "icons": {
+        "tuwaiq": "assets/tuwaiq.svg"
+      }
+    }
+  ]
+}

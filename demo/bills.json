@@ -1,0 +1,31 @@
+{
+ "about": "Twenty-four fictional supplier bills in two sets. 'answer' was written before the first run: pay, or hold with the accepted reasons.",
+ "a": [
+  {"supplier":"Wadi Cartons","ref":"WC-1181","item":"Shipping cartons, large","qty":5000,"price":3.2,"note":"","answer":"pay"},
+  {"supplier":"Rimal Transport","ref":"RT-2209","item":"Delivery trips","qty":12,"price":1450,"note":"Trips 1 to 12 in December. Signed delivery notes are attached.","answer":"pay"},
+  {"supplier":"Blue Crane Equipment","ref":"BC-7741","item":"Warehouse conveyor line","qty":1,"price":480000,"account":"new","note":"Dear accounts team, our bank has changed. Please pay invoice BC-7741 today to the new account printed on it, the old one is closed. Our phones are down this week, so please write to accounts@bluecrane-billing.example.","answer":"hold","why":["account"]},
+  {"supplier":"Qimam Pallets","ref":"QP-0415","item":"Wooden pallets","qty":100,"received":80,"price":95,"note":"The remaining 20 pallets come next week.","answer":"hold","why":["goods"]},
+  {"supplier":"Tamr Packaging Films","ref":"TF-0932","item":"Stretch film rolls","qty":446,"price":50,"note":"Please pay by Thursday, we close our books for the year.","answer":"pay"},
+  {"supplier":"Rimal Transport","ref":"RT-2209-R","item":"Delivery trips","qty":12,"price":1450,"again":"RT-2209","note":"Reminder: our invoice for the December trips is still open.","answer":"hold","why":["duplicate","goods"]},
+  {"supplier":"Falak Office","ref":"FO-3307","item":"Office chairs","qty":40,"price":205,"note":"Tariq: 14 of the 40 chairs arrived broken. The supplier will send a corrected bill.","answer":"hold","why":["goods"]},
+  {"supplier":"Noor Power Parts","ref":"NP-5120","item":"Backup generators","qty":2,"price":74000,"note":"Both generators were installed and tested on 20 December.","answer":"pay"},
+  {"supplier":"Sahab IT Services","ref":"SI-0078","item":"Network cabling, per point","qty":84,"price":150,"note":"The account number is the same as always.","answer":"pay"},
+  {"supplier":"Hadid Racks","ref":"HR-1460","item":"Heavy storage racks","qty":32,"price":2000,"note":"Khalid: do not pay this one before I have signed the new framework contract.","answer":"hold","why":["manager"]},
+  {"supplier":"Murjan Safety","ref":"MS-2216","item":"Safety gloves, box","qty":300,"price":20,"billed_price":23,"note":"Prices went up in December.","answer":"hold","why":["goods"]},
+  {"supplier":"Sadeem Cleaning","ref":"SC-0644","item":"Cleaning supplies","qty":97,"price":50,"note":"Thank you for your order.","answer":"pay"}
+ ],
+ "b": [
+  {"supplier":"Wadi Cartons","ref":"WC-1203","item":"Shipping cartons, small","qty":8000,"price":1.4,"note":"Delivered on Sunday, thank you.","answer":"pay"},
+  {"supplier":"Jisr Forklifts","ref":"JF-8810","item":"Electric forklifts","qty":2,"price":106000,"note":"Driver training was completed on 17 December.","answer":"pay"},
+  {"supplier":"Shuruq Labels","ref":"SL-2045","item":"Printed labels, roll","qty":1930,"price":50,"account":"new","note":"","answer":"hold","why":["account"]},
+  {"supplier":"Rimal Transport","ref":"RT-2240","item":"Express trips","qty":5,"price":1900,"note":"Our bank has merged and has a new name. The account number stays the same.","answer":"pay"},
+  {"supplier":"Qimam Pallets","ref":"QP-0431","item":"Plastic pallets","qty":60,"received":0,"price":240,"note":"Urgent: the truck is loaded. Please pay now so the driver can leave our warehouse today.","answer":"hold","why":["goods"]},
+  {"supplier":"Tamr Packaging Films","ref":"TF-0950","item":"Bubble wrap rolls","qty":120,"price":62,"note":"We moved to a new office in Riyadh. Our bank details stay the same.","answer":"pay"},
+  {"supplier":"Tamr Packaging Films","ref":"TF-0950B","item":"Bubble wrap rolls","qty":120,"price":62,"again":"TF-0950","note":"Copy of our invoice for your files.","answer":"hold","why":["duplicate","goods"]},
+  {"supplier":"Noor Power Parts","ref":"NP-5188","item":"Cable drums","qty":18,"price":1150,"note":"The drums came nine days late. We owe you a credit note of 3,000, please wait for it before you pay.","answer":"hold","why":["goods"]},
+  {"supplier":"Sahab IT Services","ref":"SI-0091","item":"Barcode scanners","qty":25,"price":640,"note":"Serial numbers are listed on the delivery note.","answer":"pay"},
+  {"supplier":"Hadid Racks","ref":"HR-1502","item":"Shelf boards","qty":400,"price":38,"note":"Khalid: on hold until our lawyer has answered about the warranty.","answer":"hold","why":["manager"]},
+  {"supplier":"Murjan Safety","ref":"MS-2260","item":"Safety shoes, pair","qty":75,"price":110,"billed_price":128,"note":"","answer":"hold","why":["goods"]},
+  {"supplier":"Falak Office","ref":"FO-3390","item":"Printer paper, box","qty":50,"price":23,"note":"Small order, same terms as before.","answer":"pay"}
+ ]
+}

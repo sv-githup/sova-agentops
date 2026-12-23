@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "displayName": "SOVA-EC · Najd Workshop (demo)",
+  "logo": "logo.png",
+  "favicon": "logo.png",
+  "appleTouchIcon": "logo.png",
+  "colors": {
+    "bg": "#F6F9FE",
+    "surface": "#FFFFFF",
+    "text": "#22324C",
+    "textStrong": "#0B1C35",
+    "textMuted": "#51617A",
+    "border": "#D5DFEC",
+    "accent": "#1657D1",
+    "accentHover": "#0F43A6",
+    "accentSubtle": "#1657D114",
+    "onAccent": "#FFFFFF",
+    "link": "#1657D1",
+    "focus": "#1657D1",
+    "success": "#0E7C4F",
+    "successSubtle": "#0E7C4F14"
+  }
+}

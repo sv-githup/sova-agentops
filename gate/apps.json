@@ -1,0 +1,179 @@
+[
+  {
+    "name": "SOVA-MC",
+    "scope": "agentops:mc",
+    "port": 18141,
+    "upstream": "http://127.0.0.1:18140",
+    "sockets": [
+      "^/_next/hmr$"
+    ],
+    "whoami": {
+      "path": "/api/auth/me",
+      "name": "user.username",
+      "role": "user.role"
+    },
+    "rules": [
+      {
+        "method": "POST",
+        "path": "^/api/auth/(login|logout)$",
+        "open": true
+      },
+      {
+        "method": "POST",
+        "path": "^/api/tasks$",
+        "action": "task.create"
+      },
+      {
+        "method": "PUT|PATCH",
+        "path": "^/api/tasks(/\\d+)?$",
+        "action": "task.update"
+      },
+      {
+        "method": "DELETE",
+        "path": "^/api/tasks/\\d+$",
+        "action": "task.delete"
+      },
+      {
+        "method": "POST",
+        "path": "^/api/tasks/\\d+/(comments|broadcast)$",
+        "action": "task.comment"
+      },
+      {
+        "method": "POST",
+        "path": "^/api/quality-review$",
+        "action": "task.review"
+      },
+      {
+        "method": "POST",
+        "path": "^/api/chat/messages$",
+        "action": "agent.message"
+      },
+      {
+        "method": "POST",
+        "path": "^/api/(agents(/register|/sync)?|gateways(/health|/connect)?)$",
+        "action": "agent.connect"
+      },
+      {
+        "method": "PUT|PATCH|POST",
+        "path": "^/api/agents/[^/]+(/(soul|memory|files|keys))?$",
+        "action": "agent.configure"
+      },
+      {
+        "method": "PUT|POST|DELETE",
+        "path": "^/api/(settings|auth/users|gateway-config|integrations)",
+        "action": "settings.change"
+      },
+      {
+        "method": "POST|PUT",
+        "path": "^/api/(notifications|onboarding)",
+        "action": "personal.update"
+      }
+    ]
+  },
+  {
+    "name": "SOVA-EC",
+    "scope": "agentops:ec",
+    "port": 18161,
+    "upstream": "http://127.0.0.1:18160",
+    "sockets": [],
+    "whoami": {
+      "path": "/api/auth/session",
+      "name": "data.user.email",
+      "role": "data.principalId"
+    },
+    "rules": [
+      {
+        "method": "POST",
+        "path": "^/api/auth/(sign-in/email|sign-out)$",
+        "open": true
+      },
+      {
+        "method": "POST",
+        "path": "/(validate|preview|details|models|lookup)$",
+        "action": "draft.check"
+      },
+      {
+        "method": "POST",
+        "path": "/iam/(roles|access-bindings|service-principals)$",
+        "action": "access.change"
+      },
+      {
+        "method": "DELETE",
+        "path": "/iam/",
+        "action": "access.change"
+      },
+      {
+        "method": "*",
+        "path": "^/api/auth/accounts",
+        "action": "access.change"
+      },
+      {
+        "method": "DELETE",
+        "path": "^/namespaces/[^/]+(/agents/[^/]+)?$",
+        "action": "agent.delete"
+      },
+      {
+        "method": "POST",
+        "path": "/agents/[^/]+/(deploy|deploy-first|stop)$",
+        "action": "agent.run"
+      },
+      {
+        "method": "POST|PATCH",
+        "path": "/(agents|configurations)(/[^/]+)?$",
+        "action": "agent.configure"
+      },
+      {
+        "method": "*",
+        "path": "/(credential-sources|connections|service-accounts|runtime-credentials)",
+        "action": "credential.change"
+      }
+    ]
+  },
+  {
+    "name": "SOVA-Fleet",
+    "scope": "agentops:fleet",
+    "port": 18171,
+    "upstream": "http://127.0.0.1:18173",
+    "routes": [
+      {
+        "prefix": "/api/",
+        "upstream": "http://127.0.0.1:18170",
+        "strip": "/api"
+      }
+    ],
+    "sockets": [],
+    "whoami": {
+      "upstream": "http://127.0.0.1:18170",
+      "path": "/auth/me",
+      "name": "email",
+      "role": "role"
+    },
+    "rules": [
+      {
+        "method": "POST",
+        "path": "^/api/auth/(login|logout)$",
+        "open": true
+      },
+      {
+        "method": "POST",
+        "path": "^/api/agents/adopt$",
+        "action": "agent.connect"
+      },
+      {
+        "method": "POST|DELETE",
+        "path": "^/api/agents/[^/]+/(delete|stop|restart|start|redeploy)$",
+        "action": "agent.lifecycle"
+      },
+      {
+        "method": "PATCH|PUT",
+        "path": "^/api/agents/",
+        "action": "agent.configure"
+      },
+      {
+        "method": "POST",
+        "path": "^/api/agents/deploy$",
+        "action": "agent.deploy"
+      }
+    ]
+  }
+]

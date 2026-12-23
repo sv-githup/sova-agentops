@@ -1,0 +1,8 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tuwaiq-AI">
+  <!-- Tuwaiq-AI mark: the Tuwaiq escarpment peak, the same geometry that forms the "A"
+       in the wordmark (source path M0 112 L58 24 L116 112 L92 112 L58 62 L24 112 Z,
+       116x88, mapped into this 64x64 tile). Pure geometry - no font dependency.
+       Replaces the previous "T + magnifying glass" template glyph (2026-08-26). -->
+  <rect width="64" height="64" rx="14" fill="#0E7C4F"/>
+  <path d="M14 45.5 L32 18.5 L50 45.5 L42.6 45.5 L32 30.2 L21.4 45.5 Z" fill="#ffffff"/>
+</svg>

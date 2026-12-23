@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="role_profile_kanban" model="ir.ui.view">
+    <field name="name">sova.role.profile.kanban</field><field name="model">sova.role.profile</field>
+    <field name="arch" type="xml">
+      <kanban class="o_role_profiles">
+        <field name="agent_active"/>
+        <templates><t t-name="card">
+          <div class="d-flex justify-content-between"><field name="name" class="fw-bold fs-4"/><span t-if="record.agent_active.raw_value" class="badge text-bg-success">Agent on</span><span t-else="" class="badge text-bg-danger">Agent paused</span></div>
+          <field name="mission" class="text-muted mb-2"/>
+          <div class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">Person</span><field name="user_id" class="fw-bold"/></div>
+          <div class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">Agent</span><field name="agent_name" class="fw-bold"/></div>
+          <div class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">Department</span><field name="department_id"/></div>
+          <div class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">Hands work to</span><field name="handoff_id"/></div>
+          <div class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">Work waiting</span><field name="open_activities" class="fw-bold"/></div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="role_profile_list" model="ir.ui.view">
+    <field name="name">sova.role.profile.list</field><field name="model">sova.role.profile</field>
+    <field name="arch" type="xml">
+      <list><field name="sequence" widget="handle"/><field name="name"/><field name="department_id"/><field name="user_id"/><field name="agent_name"/>
+        <field name="agent_active" widget="boolean_toggle"/><field name="can_reschedule"/><field name="can_reassign"/><field name="can_publish"/><field name="can_draft"/><field name="can_raise"/><field name="open_activities"/></list>
+    </field>
+  </record>
+  <record id="role_profile_form" model="ir.ui.view">
+    <field name="name">sova.role.profile.form</field><field name="model">sova.role.profile</field>
+    <field name="arch" type="xml">
+      <form><sheet>
+        <div class="oe_title"><h1><field name="name" placeholder="Role"/></h1><field name="mission" class="text-muted"/></div>
+        <group>
+          <group string="Role"><field name="code"/><field name="department_id"/><field name="user_id"/><field name="handoff_id"/><field name="open_activities"/></group>
+          <group string="Agent in OpenClaw"><field name="agent_name"/><field name="agent_code"/><field name="agent_active" widget="boolean_toggle"/></group>
+        </group>
+        <group string="What this role may do">
+          <group><field name="can_reschedule"/><field name="can_reassign"/><field name="can_publish"/></group>
+          <group><field name="can_draft"/><field name="can_raise"/></group>
+        </group>
+      </sheet><chatter/></form>
+    </field>
+  </record>
+  <record id="role_profile_action" model="ir.actions.act_window">
+    <field name="name">Roles and agents</field><field name="res_model">sova.role.profile</field><field name="view_mode">kanban,list,form</field><field name="path">roles-and-agents</field>
+  </record>
+  <record id="department_chart_action" model="ir.actions.act_window">
+    <field name="name">Organisation</field><field name="res_model">hr.department</field><field name="view_mode">hierarchy</field><field name="path">organisation</field>
+  </record>
+  <record id="decision_kanban" model="ir.ui.view">
+    <field name="name">sova.decision.kanban</field><field name="model">sova.decision</field>
+    <field name="arch" type="xml">
+      <kanban class="tq_decision_board" default_group_by="state" group_create="false" records_draggable="false" create="false">
+        <field name="state"/>
+        <templates><t t-name="card">
+          <field name="name" class="fw-bold"/>
+          <field name="about" class="text-muted small my-1"/>
+          <div class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">In charge</span><field name="user_id" class="fw-bold"/></div>
+          <div class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">Due</span><field name="due"/></div>
+          <div t-if="record.decided_by_id.raw_value" class="d-flex justify-content-between gap-3 py-1 border-top"><span class="text-muted text-nowrap">Decided by</span><field name="decided_by_id"/></div>
+          <footer t-if="record.state.raw_value === 'proposed'" class="pt-2">
+            <button name="action_approve" type="object" class="btn btn-primary btn-sm me-2">Approve</button>
+            <button name="action_reject" type="object" class="btn btn-secondary btn-sm">Reject</button>
+          </footer>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="decision_form" model="ir.ui.view">
+    <field name="name">sova.decision.form</field><field name="model">sova.decision</field>
+    <field name="arch" type="xml">
+      <form create="false">
+        <header><button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'proposed'"/><button name="action_reject" type="object" string="Reject" invisible="state != 'proposed'"/><field name="state" widget="statusbar"/></header>
+        <sheet><div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+          <group><group><field name="role_id" readonly="1"/><field name="user_id"/><field name="due" readonly="1"/></group>
+          <group><field name="report_id" readonly="1"/><field name="source_task_id" readonly="1"/><field name="task_id"/><field name="decided_by_id"/><field name="workflow_id"/></group></group>
+          <field name="about" readonly="1"/></sheet><chatter/></form>
+    </field>
+  </record>
+  <record id="decision_action" model="ir.actions.act_window">
+    <field name="name">Board decisions</field><field name="res_model">sova.decision</field><field name="view_mode">kanban,form</field><field name="path">board-decisions</field>
+    <field name="help" type="html"><p class="tq_empty">No decisions yet</p><p>The board agent proposes decisions here. Only the general manager can approve them.</p></field>
+  </record>
+  <record id="lesson_list" model="ir.ui.view">
+    <field name="name">sova.lesson.list</field><field name="model">sova.lesson</field>
+    <field name="arch" type="xml"><list editable="bottom"><field name="name"/><field name="role_id"/><field name="teacher_id"/><field name="active" widget="boolean_toggle"/></list></field>
+  </record>
+  <record id="lesson_action" model="ir.actions.act_window">
+    <field name="name">Lessons for agents</field><field name="res_model">sova.lesson</field><field name="view_mode">list,form</field><field name="path">agent-lessons</field>
+  </record>
+  <record id="policy_list" model="ir.ui.view">
+    <field name="name">sova.policy.passage.list</field><field name="model">sova.policy.passage</field>
+    <field name="arch" type="xml"><list><field name="code" width="80px"/><field name="name" width="200px"/><field name="body_en"/><field name="body_ar"/><field name="role_id" width="150px"/></list></field>
+  </record>
+  <record id="policy_form" model="ir.ui.view">
+    <field name="name">sova.policy.passage.form</field><field name="model">sova.policy.passage</field>
+    <field name="arch" type="xml"><form><sheet><div class="oe_title"><h1><field name="name"/></h1></div><group><group><field name="code"/></group><group><field name="role_id"/></group></group>
+      <group><field name="body_en"/><field name="body_ar"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="policy_action" model="ir.actions.act_window">
+    <field name="name">Company policies</field><field name="res_model">sova.policy.passage</field><field name="view_mode">list,form</field><field name="path">company-policies</field>
+  </record>
+  <menuitem id="menu_root" name="Roles and agents" sequence="1" web_icon="sova_role_profiles,static/description/icon.png"/>
+  <menuitem id="menu_profiles" name="Role profiles" parent="menu_root" action="role_profile_action" sequence="1"/>
+  <menuitem id="menu_chart" name="Organisation" parent="menu_root" action="department_chart_action" sequence="2" />
+  <menuitem id="menu_decisions" name="Board decisions" parent="menu_root" action="decision_action" sequence="3"/>
+  <menuitem id="menu_lessons" name="Lessons for agents" parent="menu_root" action="lesson_action" sequence="4"/>
+  <menuitem id="menu_policies" name="Company policies" parent="menu_root" action="policy_action" sequence="5"/>
+</odoo>

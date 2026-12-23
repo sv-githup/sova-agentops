@@ -1,0 +1,174 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18790,
+    "auth": {
+      "mode": "token"
+    }
+  },
+  "models": {
+    "providers": {
+      "local": {
+        "baseUrl": "${AGENTOPS_MODEL_URL}",
+        "apiKey": "local",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "google/gemma-4-12b-qat",
+            "name": "Gemma 4 12B (local)",
+            "contextWindow": 65536,
+            "maxTokens": 1500
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "local/google/gemma-4-12b-qat"
+      },
+      "skipBootstrap": true,
+      "thinkingDefault": "off",
+      "models": {
+        "local/google/gemma-4-12b-qat": {
+          "params": {
+            "temperature": 0.2
+          }
+        }
+      },
+      "authInheritance": {
+        "agentId": "finance"
+      },
+      "modelPolicy": {
+        "allow": [
+          "local/google/gemma-4-12b-qat"
+        ]
+      },
+      "systemAgent": {
+        "agentId": "finance"
+      }
+    },
+    "entries": {
+      "finance": {
+        "workspace": "${AGENTOPS_HOME}/pay/work/finance",
+        "tools": {
+          "allow": [
+            "pay_next",
+            "pay_close_run",
+            "company_policy",
+            "my_role",
+            "pay_decide"
+          ]
+        },
+        "identity": {
+          "name": "Finance Agent",
+          "avatar": "sova-avatar.png",
+          "theme": "Finance"
+        }
+      },
+      "purchasing": {
+        "workspace": "${AGENTOPS_HOME}/pay/work/purchasing",
+        "tools": {
+          "allow": [
+            "buy_next",
+            "buy_draft_message",
+            "company_policy",
+            "my_role"
+          ]
+        },
+        "identity": {
+          "name": "Purchasing Agent",
+          "avatar": "sova-avatar.png",
+          "theme": "Purchasing"
+        }
+      },
+      "compliance": {
+        "workspace": "${AGENTOPS_HOME}/pay/work/compliance",
+        "tools": {
+          "allow": [
+            "grc_next",
+            "grc_raise_finding",
+            "company_policy",
+            "my_role"
+          ]
+        },
+        "identity": {
+          "name": "Compliance Agent",
+          "avatar": "sova-avatar.png",
+          "theme": "Compliance"
+        }
+      },
+      "board": {
+        "workspace": "${AGENTOPS_HOME}/pay/work/board",
+        "tools": {
+          "allow": [
+            "board_facts",
+            "board_publish_report",
+            "company_policy",
+            "my_role"
+          ]
+        },
+        "identity": {
+          "name": "Board Reporter",
+          "avatar": "sova-avatar.png",
+          "theme": "General management"
+        }
+      }
+    },
+    "ownership": "explicit"
+  },
+  "plugins": {
+    "allow": [
+      "sova-agentops"
+    ],
+    "load": {
+      "paths": [
+        "${AGENTOPS_HOME}/sova-agentops"
+      ]
+    },
+    "entries": {
+      "sova-agentops": {
+        "enabled": true,
+        "config": {
+          "workflow": "payments",
+          "stateDir": "${AGENTOPS_HOME}/pay/evidence",
+          "reportProject": "Finance Control"
+        },
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      }
+    }
+  },
+  "tools": {
+    "toolSearch": false
+  },
+  "hooks": {
+    "enabled": true,
+    "token": "${AGENTOPS_HOOK_TOKEN}",
+    "path": "/hooks",
+    "allowedAgentIds": [
+      "purchasing",
+      "compliance",
+      "board"
+    ],
+    "allowRequestSessionKey": false
+  },
+  "ui": {
+    "prefs": {
+      "themeMode": "light"
+    }
+  },
+  "talk": {
+    "agentId": "finance"
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "skillLibraryToolSplit": true,
+      "skillWorkshopPlugin": true
+    }
+  }
+}

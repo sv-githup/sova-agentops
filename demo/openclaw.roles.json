@@ -1,0 +1,192 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18790,
+    "auth": {
+      "mode": "token"
+    }
+  },
+  "models": {
+    "providers": {
+      "local": {
+        "baseUrl": "${AGENTOPS_MODEL_URL}",
+        "apiKey": "local",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "google/gemma-4-12b-qat",
+            "name": "Gemma 4 12B (local)",
+            "contextWindow": 65536,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "local/google/gemma-4-12b-qat"
+      },
+      "skipBootstrap": true,
+      "thinkingDefault": "off",
+      "models": {
+        "local/google/gemma-4-12b-qat": {
+          "params": {
+            "temperature": 0.2
+          }
+        }
+      },
+      "authInheritance": {
+        "agentId": "ops"
+      },
+      "modelPolicy": {
+        "allow": [
+          "local/google/gemma-4-12b-qat"
+        ]
+      },
+      "systemAgent": {
+        "agentId": "ops"
+      }
+    },
+    "entries": {
+      "ops": {
+        "workspace": "${AGENTOPS_HOME}/stage/work/ops",
+        "tools": {
+          "allow": [
+            "ops_scan_overdue",
+            "ops_reschedule",
+            "ops_reassign",
+            "ops_leave_open",
+            "ops_cancel",
+            "ops_publish_report",
+            "company_policy",
+            "my_work"
+          ]
+        },
+        "identity": {
+          "name": "Operations Agent",
+          "avatar": "sova-avatar.png",
+          "theme": "Operations"
+        }
+      },
+      "care": {
+        "workspace": "${AGENTOPS_HOME}/stage/work/care",
+        "tools": {
+          "allow": [
+            "care_next",
+            "care_draft_message",
+            "company_policy",
+            "my_work"
+          ]
+        },
+        "identity": {
+          "name": "Customer Care Agent",
+          "avatar": "sova-avatar.png",
+          "theme": "Customer service"
+        }
+      },
+      "compliance": {
+        "workspace": "${AGENTOPS_HOME}/stage/work/compliance",
+        "tools": {
+          "allow": [
+            "grc_next",
+            "grc_raise_finding",
+            "company_policy",
+            "my_work"
+          ]
+        },
+        "identity": {
+          "name": "Compliance Agent",
+          "avatar": "sova-avatar.png",
+          "theme": "Safety and compliance"
+        }
+      },
+      "board": {
+        "workspace": "${AGENTOPS_HOME}/stage/work/board",
+        "tools": {
+          "allow": [
+            "board_facts",
+            "board_publish_report",
+            "company_policy",
+            "my_work"
+          ]
+        },
+        "identity": {
+          "name": "Board Reporter",
+          "avatar": "sova-avatar.png",
+          "theme": "Board reporting"
+        }
+      }
+    },
+    "ownership": "explicit"
+  },
+  "plugins": {
+    "allow": [
+      "sova-agentops"
+    ],
+    "load": {
+      "paths": [
+        "${AGENTOPS_HOME}/sova-agentops"
+      ]
+    },
+    "entries": {
+      "sova-agentops": {
+        "enabled": true,
+        "config": {
+          "agentId": "ops",
+          "stateDir": "${AGENTOPS_HOME}/stage/evidence",
+          "reportProject": "Operations Control",
+          "team": [
+            "Noura S.",
+            "Omar K.",
+            "Layla A.",
+            "Bandar M.",
+            "Tariq H."
+          ],
+          "projectClass": {
+            "Workshop Equipment": "internal",
+            "Supply and Logistics": "internal",
+            "Customer Orders": "customer",
+            "Safety and Compliance": "safety"
+          },
+          "roles": true,
+          "trace": true
+        },
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      }
+    }
+  },
+  "tools": {
+    "toolSearch": false
+  },
+  "hooks": {
+    "enabled": true,
+    "token": "${AGENTOPS_HOOK_TOKEN}",
+    "path": "/hooks",
+    "allowedAgentIds": [
+      "care",
+      "compliance",
+      "board"
+    ],
+    "allowRequestSessionKey": false
+  },
+  "ui": {
+    "prefs": {
+      "themeMode": "light"
+    }
+  },
+  "talk": {
+    "agentId": "ops"
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "skillLibraryToolSplit": true,
+      "skillWorkshopPlugin": true
+    }
+  }
+}

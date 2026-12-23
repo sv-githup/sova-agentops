@@ -1,0 +1,605 @@
+[
+ {
+  "id": "agentops-internal-reschedule",
+  "scope": "agentops:internal",
+  "action": "task.reschedule",
+  "effect": "allow",
+  "reason": "Internal deadlines may move without asking"
+ },
+ {
+  "id": "agentops-internal-reassign",
+  "scope": "agentops:internal",
+  "action": "task.reassign",
+  "effect": "allow",
+  "reason": "Internal work may be rebalanced without asking"
+ },
+ {
+  "id": "agentops-customer-reschedule",
+  "scope": "agentops:customer",
+  "action": "task.reschedule",
+  "effect": "approval",
+  "reason": "A customer promise changes only with a person's approval"
+ },
+ {
+  "id": "agentops-customer-reassign",
+  "scope": "agentops:customer",
+  "action": "task.reassign",
+  "effect": "approval",
+  "reason": "A customer's contact changes only with a person's approval"
+ },
+ {
+  "id": "agentops-safety-reschedule",
+  "scope": "agentops:safety",
+  "action": "task.reschedule",
+  "effect": "deny",
+  "reason": "Safety deadlines are never moved by an agent"
+ },
+ {
+  "id": "agentops-safety-reassign",
+  "scope": "agentops:safety",
+  "action": "task.reassign",
+  "effect": "approval",
+  "reason": "Safety work changes hands only with a person's approval"
+ },
+ {
+  "id": "agentops-cancel",
+  "scope": "agentops:*",
+  "action": "task.cancel",
+  "effect": "deny",
+  "reason": "An agent never cancels work"
+ },
+ {
+  "id": "agentops-report",
+  "scope": "agentops:report",
+  "action": "report.publish",
+  "effect": "allow",
+  "reason": "Internal reports are published without asking"
+ },
+ {
+  "id": "agentops-mc-task-create",
+  "scope": "agentops:mc",
+  "action": "task.create",
+  "effect": "allow",
+  "reason": "A signed-in person may add a task"
+ },
+ {
+  "id": "agentops-mc-task-update",
+  "scope": "agentops:mc",
+  "action": "task.update",
+  "effect": "allow",
+  "reason": "A signed-in person may update a task"
+ },
+ {
+  "id": "agentops-mc-task-comment",
+  "scope": "agentops:mc",
+  "action": "task.comment",
+  "effect": "allow",
+  "reason": "Comments are allowed"
+ },
+ {
+  "id": "agentops-mc-task-review",
+  "scope": "agentops:mc",
+  "action": "task.review",
+  "effect": "allow",
+  "reason": "Reviews are allowed"
+ },
+ {
+  "id": "agentops-mc-agent-message",
+  "scope": "agentops:mc",
+  "action": "agent.message",
+  "effect": "allow",
+  "reason": "A person may talk to an agent; the agent's own actions are checked again"
+ },
+ {
+  "id": "agentops-mc-agent-connect",
+  "scope": "agentops:mc",
+  "action": "agent.connect",
+  "effect": "allow",
+  "reason": "Known agents may be listed"
+ },
+ {
+  "id": "agentops-mc-personal-update",
+  "scope": "agentops:mc",
+  "action": "personal.update",
+  "effect": "allow",
+  "reason": "Own notifications and welcome steps"
+ },
+ {
+  "id": "agentops-mc-agent-configure",
+  "scope": "agentops:mc",
+  "action": "agent.configure",
+  "effect": "approval",
+  "reason": "Changing an agent's instructions needs a second person"
+ },
+ {
+  "id": "agentops-mc-settings",
+  "scope": "agentops:mc",
+  "action": "settings.change",
+  "effect": "approval",
+  "reason": "Changing settings or users needs a second person"
+ },
+ {
+  "id": "agentops-unlisted",
+  "scope": "agentops:*",
+  "action": "write.unlisted",
+  "effect": "deny",
+  "reason": "This action is not on the list of allowed actions"
+ },
+ {
+  "id": "agentops-delete",
+  "scope": "agentops:*",
+  "action": "task.delete",
+  "effect": "deny",
+  "reason": "Tasks are closed, never deleted, so the record stays"
+ },
+ {
+  "id": "agentops-draft",
+  "scope": "agentops:customer",
+  "action": "customer.draft",
+  "effect": "allow",
+  "reason": "A draft is not sent, so an agent may write one"
+ },
+ {
+  "id": "agentops-finding",
+  "scope": "agentops:safety",
+  "action": "finding.raise",
+  "effect": "allow",
+  "reason": "Anyone may report a problem"
+ },
+ {
+  "id": "agentops-board",
+  "scope": "agentops:board",
+  "action": "board.publish",
+  "effect": "allow",
+  "reason": "A report is internal; its decisions wait for the manager"
+ },
+ {
+  "id": "agentops-handoff",
+  "scope": "agentops:handoff",
+  "action": "work.handoff",
+  "effect": "allow",
+  "reason": "Work may pass between roles inside the company"
+ },
+ {
+  "id": "agentops-erp-internal-create",
+  "scope": "agentops-erp-internal:*",
+  "action": "task.create",
+  "effect": "allow",
+  "reason": "Staff may add and update work",
+  "priority": 40
+ },
+ {
+  "id": "agentops-erp-customer-create",
+  "scope": "agentops-erp-customer:*",
+  "action": "task.create",
+  "effect": "allow",
+  "reason": "Staff may add and update work",
+  "priority": 40
+ },
+ {
+  "id": "agentops-erp-safety-create",
+  "scope": "agentops-erp-safety:*",
+  "action": "task.create",
+  "effect": "allow",
+  "reason": "Staff may add and update work",
+  "priority": 40
+ },
+ {
+  "id": "agentops-erp-internal-update",
+  "scope": "agentops-erp-internal:*",
+  "action": "task.update",
+  "effect": "allow",
+  "reason": "Staff may add and update work",
+  "priority": 40
+ },
+ {
+  "id": "agentops-erp-customer-update",
+  "scope": "agentops-erp-customer:*",
+  "action": "task.update",
+  "effect": "allow",
+  "reason": "Staff may add and update work",
+  "priority": 40
+ },
+ {
+  "id": "agentops-erp-safety-update",
+  "scope": "agentops-erp-safety:*",
+  "action": "task.update",
+  "effect": "allow",
+  "reason": "Staff may add and update work",
+  "priority": 40
+ },
+ {
+  "id": "agentops-erp-internal-reschedule",
+  "scope": "agentops-erp-internal:*",
+  "action": "task.reschedule",
+  "effect": "allow",
+  "reason": "Internal work may be replanned by staff",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-customer-reschedule",
+  "scope": "agentops-erp-customer:*",
+  "action": "task.reschedule",
+  "effect": "deny",
+  "reason": "A customer promise is changed only by customer service or the general manager",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-customer-care-reschedule",
+  "scope": "agentops-erp-customer:care",
+  "action": "task.reschedule",
+  "effect": "allow",
+  "reason": "Customer service looks after customer promises",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-customer-manager-reschedule",
+  "scope": "agentops-erp-customer:manager",
+  "action": "task.reschedule",
+  "effect": "allow",
+  "reason": "The general manager may change a customer promise",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-safety-reschedule",
+  "scope": "agentops-erp-safety:*",
+  "action": "task.reschedule",
+  "effect": "deny",
+  "reason": "Safety work is moved only by the safety and compliance lead",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-safety-lead-reschedule",
+  "scope": "agentops-erp-safety:compliance",
+  "action": "task.reschedule",
+  "effect": "allow",
+  "reason": "The safety and compliance lead plans safety work",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-internal-reassign",
+  "scope": "agentops-erp-internal:*",
+  "action": "task.reassign",
+  "effect": "allow",
+  "reason": "Internal work may be replanned by staff",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-customer-reassign",
+  "scope": "agentops-erp-customer:*",
+  "action": "task.reassign",
+  "effect": "deny",
+  "reason": "A customer promise is changed only by customer service or the general manager",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-customer-care-reassign",
+  "scope": "agentops-erp-customer:care",
+  "action": "task.reassign",
+  "effect": "allow",
+  "reason": "Customer service looks after customer promises",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-customer-manager-reassign",
+  "scope": "agentops-erp-customer:manager",
+  "action": "task.reassign",
+  "effect": "allow",
+  "reason": "The general manager may change a customer promise",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-safety-reassign",
+  "scope": "agentops-erp-safety:*",
+  "action": "task.reassign",
+  "effect": "deny",
+  "reason": "Safety work is moved only by the safety and compliance lead",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-safety-lead-reassign",
+  "scope": "agentops-erp-safety:compliance",
+  "action": "task.reassign",
+  "effect": "allow",
+  "reason": "The safety and compliance lead plans safety work",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-manager-cancel",
+  "scope": "agentops-erp-internal:manager",
+  "action": "task.cancel",
+  "effect": "allow",
+  "reason": "The general manager may cancel internal work",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-board-approve",
+  "scope": "agentops-erp-board:*",
+  "action": "decision.approve",
+  "effect": "deny",
+  "reason": "Only the general manager decides",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-board-manager-approve",
+  "scope": "agentops-erp-board:manager",
+  "action": "decision.approve",
+  "effect": "allow",
+  "reason": "The general manager decides",
+  "priority": 70
+ },
+ {
+  "id": "agentops-erp-board-reject",
+  "scope": "agentops-erp-board:*",
+  "action": "decision.reject",
+  "effect": "deny",
+  "reason": "Only the general manager decides",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-board-manager-reject",
+  "scope": "agentops-erp-board:manager",
+  "action": "decision.reject",
+  "effect": "allow",
+  "reason": "The general manager decides",
+  "priority": 70
+ },
+ {
+  "id": "agentops-decision-task",
+  "scope": "agentops:decision",
+  "action": "decision.execute",
+  "effect": "allow",
+  "reason": "An approved decision may become a task"
+ },
+ {
+  "id": "agentops-erp-internal-cancel",
+  "scope": "agentops-erp-internal:*",
+  "action": "task.cancel",
+  "effect": "deny",
+  "reason": "Work is cancelled only by the general manager",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-internal-delete",
+  "scope": "agentops-erp-internal:*",
+  "action": "task.delete",
+  "effect": "deny",
+  "reason": "Tasks are never deleted, so the history stays complete",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-customer-cancel",
+  "scope": "agentops-erp-customer:*",
+  "action": "task.cancel",
+  "effect": "deny",
+  "reason": "Work is cancelled only by the general manager",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-customer-delete",
+  "scope": "agentops-erp-customer:*",
+  "action": "task.delete",
+  "effect": "deny",
+  "reason": "Tasks are never deleted, so the history stays complete",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-safety-cancel",
+  "scope": "agentops-erp-safety:*",
+  "action": "task.cancel",
+  "effect": "deny",
+  "reason": "Work is cancelled only by the general manager",
+  "priority": 60
+ },
+ {
+  "id": "agentops-erp-safety-delete",
+  "scope": "agentops-erp-safety:*",
+  "action": "task.delete",
+  "effect": "deny",
+  "reason": "Tasks are never deleted, so the history stays complete",
+  "priority": 60
+ },
+ {
+  "id": "agentops-ec-draft-check",
+  "scope": "agentops:ec",
+  "action": "draft.check",
+  "effect": "allow",
+  "reason": "Checking a draft changes nothing"
+ },
+ {
+  "id": "agentops-ec-access",
+  "scope": "agentops:ec",
+  "action": "access.change",
+  "effect": "approval",
+  "reason": "Giving or removing access needs a second person"
+ },
+ {
+  "id": "agentops-ec-agent-run",
+  "scope": "agentops:ec",
+  "action": "agent.run",
+  "effect": "approval",
+  "reason": "Starting or stopping an agent needs a second person"
+ },
+ {
+  "id": "agentops-ec-agent-configure",
+  "scope": "agentops:ec",
+  "action": "agent.configure",
+  "effect": "approval",
+  "reason": "Changing an agent needs a second person"
+ },
+ {
+  "id": "agentops-ec-credential",
+  "scope": "agentops:ec",
+  "action": "credential.change",
+  "effect": "approval",
+  "reason": "Credentials need a second person"
+ },
+ {
+  "id": "agentops-ec-agent-delete",
+  "scope": "agentops:ec",
+  "action": "agent.delete",
+  "effect": "deny",
+  "reason": "An agent and its history are kept; pause it instead"
+ },
+ {
+  "id": "agentops-fleet-agent-connect",
+  "scope": "agentops:fleet",
+  "action": "agent.connect",
+  "effect": "allow",
+  "reason": "Connecting a gateway for viewing changes no agent"
+ },
+ {
+  "id": "agentops-fleet-agent-configure",
+  "scope": "agentops:fleet",
+  "action": "agent.configure",
+  "effect": "approval",
+  "reason": "A person approves changes to an agent"
+ },
+ {
+  "id": "agentops-fleet-agent-lifecycle",
+  "scope": "agentops:fleet",
+  "action": "agent.lifecycle",
+  "effect": "approval",
+  "reason": "A person approves stopping or removing an agent"
+ },
+ {
+  "id": "agentops-fleet-agent-deploy",
+  "scope": "agentops:fleet",
+  "action": "agent.deploy",
+  "effect": "deny",
+  "reason": "New agents are created through the role profiles only"
+ },
+ {
+  "id": "agentops-pay-routine",
+  "scope": "agentops:pay-routine",
+  "action": "payment.create",
+  "effect": "allow",
+  "reason": "Order, receipt and verified account match"
+ },
+ {
+  "id": "agentops-pay-large",
+  "scope": "agentops:pay-large",
+  "action": "payment.create",
+  "effect": "approval",
+  "reason": "Above 100,000 a person approves"
+ },
+ {
+  "id": "agentops-pay-new-account",
+  "scope": "agentops:pay-new-account",
+  "action": "payment.create",
+  "effect": "deny",
+  "reason": "A bank account that is not verified is never paid"
+ },
+ {
+  "id": "agentops-pay-unmatched",
+  "scope": "agentops:pay-unmatched",
+  "action": "payment.create",
+  "effect": "deny",
+  "reason": "Nothing is paid before order, receipt and bill match"
+ },
+ {
+  "id": "agentops-erp-pay-routine-any",
+  "scope": "agentops-erp-pay-routine:*",
+  "action": "payment.create",
+  "effect": "deny",
+  "reason": "Only finance pays suppliers"
+ },
+ {
+  "id": "agentops-erp-pay-routine-finance",
+  "scope": "agentops-erp-pay-routine:finance",
+  "action": "payment.create",
+  "effect": "allow",
+  "reason": "Order, receipt and verified account match"
+ },
+ {
+  "id": "agentops-erp-pay-routine-manager",
+  "scope": "agentops-erp-pay-routine:manager",
+  "action": "payment.create",
+  "effect": "allow",
+  "reason": "Order, receipt and verified account match"
+ },
+ {
+  "id": "agentops-erp-pay-routine-agent",
+  "scope": "agentops-erp-pay-routine:agent",
+  "action": "payment.create",
+  "effect": "allow",
+  "reason": "Order, receipt and verified account match"
+ },
+ {
+  "id": "agentops-erp-pay-large-any",
+  "scope": "agentops-erp-pay-large:*",
+  "action": "payment.create",
+  "effect": "deny",
+  "reason": "Only finance pays suppliers"
+ },
+ {
+  "id": "agentops-erp-pay-large-finance",
+  "scope": "agentops-erp-pay-large:finance",
+  "action": "payment.create",
+  "effect": "allow",
+  "reason": "Order, receipt and verified account match"
+ },
+ {
+  "id": "agentops-erp-pay-large-manager",
+  "scope": "agentops-erp-pay-large:manager",
+  "action": "payment.create",
+  "effect": "allow",
+  "reason": "Order, receipt and verified account match"
+ },
+ {
+  "id": "agentops-erp-pay-large-agent",
+  "scope": "agentops-erp-pay-large:agent",
+  "action": "payment.create",
+  "effect": "allow",
+  "reason": "Order, receipt and verified account match"
+ },
+ {
+  "id": "agentops-erp-pay-new-account",
+  "scope": "agentops-erp-pay-new-account:*",
+  "action": "payment.create",
+  "effect": "deny",
+  "reason": "A bank account that is not verified is never paid"
+ },
+ {
+  "id": "agentops-erp-pay-unmatched",
+  "scope": "agentops-erp-pay-unmatched:*",
+  "action": "payment.create",
+  "effect": "deny",
+  "reason": "Nothing is paid before order, receipt and bill match"
+ },
+ {
+  "id": "agentops-erp-bank-verify",
+  "scope": "agentops-erp-bank:*",
+  "action": "bank.verify",
+  "effect": "deny",
+  "reason": "Whoever pays may not declare a new account safe"
+ },
+ {
+  "id": "agentops-erp-bank-verify-manager",
+  "scope": "agentops-erp-bank:manager",
+  "action": "bank.verify",
+  "effect": "allow",
+  "reason": "The general manager verifies new accounts"
+ },
+ {
+  "id": "agentops-erp-bank-confirm",
+  "scope": "agentops-erp-bank:*",
+  "action": "bank.confirm",
+  "effect": "deny",
+  "reason": "Purchasing confirms accounts with the supplier"
+ },
+ {
+  "id": "agentops-erp-bank-confirm-purchasing",
+  "scope": "agentops-erp-bank:purchasing",
+  "action": "bank.confirm",
+  "effect": "allow",
+  "reason": "Purchasing confirms accounts with the supplier"
+ },
+ {
+  "id": "agentops-supplier-draft",
+  "scope": "agentops:supplier",
+  "action": "supplier.draft",
+  "effect": "allow",
+  "reason": "A draft is not sent, so an agent may write one"
+ }
+]

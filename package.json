@@ -1,0 +1,39 @@
+{
+  "name": "sova-agentops",
+  "version": "0.1.0",
+  "description": "An assistant for every role in a company, with one policy check for agents and people. Supplier payments and late projects in Odoo.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "assets",
+    "flow",
+    "gate",
+    "observe",
+    "openclaw.plugin.json",
+    "skills",
+    "src",
+    "themes"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./src/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.16"
+    }
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.16"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "try": "node demo/try-pay.js",
+    "try:operations": "node demo/try.js",
+    "kernel": "node demo/mini-kernel.js",
+    "verify": "node demo/verify.js",
+    "results": "node demo/score_pay.js",
+    "results:operations": "node demo/results.js"
+  }
+}

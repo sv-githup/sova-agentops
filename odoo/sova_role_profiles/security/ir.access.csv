@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_role_profile_user,Role profile: staff read,sova.role.profile,base.group_user,r,
+access_role_profile_manager,Role profile: managers change,sova.role.profile,project.group_project_manager,crud,
+access_decision_user,Board decision: staff read decisions for their role,sova.decision,base.group_user,r,"[('user_id', '=', user.id)]"
+access_decision_manager,Board decision: managers,sova.decision,project.group_project_manager,cru,
+access_lesson_user,Lesson: staff read,sova.lesson,base.group_user,r,
+access_lesson_manager,Lesson: managers teach,sova.lesson,project.group_project_manager,cru,
+access_policy_user,Company policy: staff read,sova.policy.passage,base.group_user,r,
+access_policy_manager,Company policy: managers,sova.policy.passage,project.group_project_manager,cru,

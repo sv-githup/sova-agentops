@@ -1,0 +1,414 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_kanban
+msgid "<span class=\"text-muted\">Agent</span>"
+msgstr "<span class=\"text-muted\">الوكيل</span>"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.decision_kanban
+msgid "<span class=\"text-muted\">Decided by</span>"
+msgstr "<span class=\"text-muted\">صاحب القرار</span>"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_kanban
+msgid "<span class=\"text-muted\">Department</span>"
+msgstr "<span class=\"text-muted\">القسم</span>"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.decision_kanban
+msgid "<span class=\"text-muted\">Due</span>"
+msgstr "<span class=\"text-muted\">الموعد</span>"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_kanban
+msgid "<span class=\"text-muted\">Hands work to</span>"
+msgstr "<span class=\"text-muted\">يسلّم العمل إلى</span>"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.decision_kanban
+msgid "<span class=\"text-muted\">In charge</span>"
+msgstr "<span class=\"text-muted\">المسؤول</span>"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_kanban
+msgid "<span class=\"text-muted\">Person</span>"
+msgstr "<span class=\"text-muted\">الموظف</span>"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_kanban
+msgid "<span class=\"text-muted\">Work waiting</span>"
+msgstr "<span class=\"text-muted\">أعمال بانتظاره</span>"
+
+#. module: sova_role_profiles
+#. odoo-python
+#: code:addons/sova_role_profiles/models/project_task.py:0
+msgid "A second person has to approve this first. %s"
+msgstr "يلزم أن يوافق شخص آخر أولاً. %s"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_lesson__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,help:sova_role_profiles.field_sova_role_profile__agent_code
+msgid "Agent id in the OpenClaw configuration"
+msgstr "معرّف الوكيل في إعدادات OpenClaw"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_form
+msgid "Agent in OpenClaw"
+msgstr "الوكيل في OpenClaw"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__agent_active
+msgid "Agent may work"
+msgstr "الوكيل مسموح له بالعمل"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__agent_name
+msgid "Agent name"
+msgstr "اسم الوكيل"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_kanban
+msgid "Agent on"
+msgstr "الوكيل يعمل"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_kanban
+msgid "Agent paused"
+msgstr "الوكيل متوقف"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.decision_form
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.decision_kanban
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__sova_decision__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_policy_passage__body_ar
+msgid "Arabic"
+msgstr "العربية"
+
+#. module: sova_role_profiles
+#. odoo-python
+#: code:addons/sova_role_profiles/models/decision.py:0
+#: code:addons/sova_role_profiles/models/project_task.py:0
+msgid "Blocked by company policy: %s"
+msgstr "أوقفته سياسة الشركة: %s"
+
+#. module: sova_role_profiles
+#: model:ir.model,name:sova_role_profiles.model_sova_decision
+msgid "Board decision"
+msgstr "قرار المجلس"
+
+#. module: sova_role_profiles
+#: model:ir.actions.act_window,name:sova_role_profiles.decision_action
+#: model:ir.ui.menu,name:sova_role_profiles.menu_decisions
+msgid "Board decisions"
+msgstr "قرارات المجلس"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__report_id
+msgid "Board report"
+msgstr "تقرير المجلس"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__can_reschedule
+msgid "Change dates"
+msgstr "تغيير المواعيد"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__can_reassign
+msgid "Change owners"
+msgstr "تغيير المكلّفين"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__source_task_id
+msgid "Comes from task"
+msgstr "مصدره المهمة"
+
+#. module: sova_role_profiles
+#: model:ir.actions.act_window,name:sova_role_profiles.policy_action
+#: model:ir.ui.menu,name:sova_role_profiles.menu_policies
+msgid "Company policies"
+msgstr "سياسات الشركة"
+
+#. module: sova_role_profiles
+#: model:ir.model,name:sova_role_profiles.model_sova_policy_passage
+msgid "Company policy"
+msgstr "سياسة الشركة"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__project_project__sova_class__customer
+msgid "Customer promise"
+msgstr "وعد لعميل"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__decided_by_id
+msgid "Decided by"
+msgstr "صاحب القرار"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__name
+msgid "Decision"
+msgstr "القرار"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__department_id
+msgid "Department"
+msgstr "القسم"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__sova_decision__state__done
+msgid "Done"
+msgstr "منجز"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__can_draft
+msgid "Draft customer messages"
+msgstr "صياغة رسائل العملاء"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__due
+msgid "Due"
+msgstr "الموعد"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_policy_passage__body_en
+msgid "English"
+msgstr "الإنجليزية"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_lesson__role_id
+msgid "For role"
+msgstr "للدور"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__handoff_id
+msgid "Hands work to"
+msgstr "يسلّم العمل إلى"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__project_project__sova_class__internal
+msgid "Internal"
+msgstr "داخلي"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_lesson__name
+msgid "Lesson"
+msgstr "التوجيه"
+
+#. module: sova_role_profiles
+#: model:ir.model,name:sova_role_profiles.model_sova_lesson
+msgid "Lesson for an agent"
+msgstr "توجيه لوكيل"
+
+#. module: sova_role_profiles
+#: model:ir.actions.act_window,name:sova_role_profiles.lesson_action
+#: model:ir.ui.menu,name:sova_role_profiles.menu_lessons
+msgid "Lessons for agents"
+msgstr "توجيهات للوكلاء"
+
+#. module: sova_role_profiles
+#: model_terms:ir.actions.act_window,help:sova_role_profiles.decision_action
+msgid "No decisions yet"
+msgstr "لا توجد قرارات بعد"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_policy_passage__code
+msgid "Number"
+msgstr "الرقم"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__agent_code
+msgid "OpenClaw agent"
+msgstr "وكيل OpenClaw"
+
+#. module: sova_role_profiles
+#: model:ir.actions.act_window,name:sova_role_profiles.department_chart_action
+#: model:ir.ui.menu,name:sova_role_profiles.menu_chart
+msgid "Organisation"
+msgstr "الهيكل التنظيمي"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_policy_passage__role_id
+msgid "Owned by"
+msgstr "الجهة المالكة"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__user_id
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__user_id
+msgid "Person"
+msgstr "الموظف"
+
+#. module: sova_role_profiles
+#: model:ir.model,name:sova_role_profiles.model_project_project
+msgid "Project"
+msgstr "المشروع"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__can_publish
+msgid "Publish reports"
+msgstr "نشر التقارير"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__can_raise
+msgid "Raise findings"
+msgstr "تسجيل الملاحظات"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.decision_form
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.decision_kanban
+msgid "Reject"
+msgstr "رفض"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__sova_decision__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__name
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_form
+msgid "Role"
+msgstr "الدور"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__code
+msgid "Role code"
+msgstr "رمز الدور"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__role_id
+msgid "Role in charge"
+msgstr "الدور المسؤول"
+
+#. module: sova_role_profiles
+#: model:ir.model,name:sova_role_profiles.model_sova_role_profile
+msgid "Role profile"
+msgstr "ملف الدور"
+
+#. module: sova_role_profiles
+#: model:ir.ui.menu,name:sova_role_profiles.menu_profiles
+msgid "Role profiles"
+msgstr "ملفات الأدوار"
+
+#. module: sova_role_profiles
+#: model:ir.actions.act_window,name:sova_role_profiles.role_profile_action
+#: model:ir.ui.menu,name:sova_role_profiles.menu_root
+msgid "Roles and agents"
+msgstr "الأدوار والوكلاء"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__project_project__sova_class__safety
+msgid "Safety"
+msgstr "سلامة"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: sova_role_profiles
+#: model:ir.model,name:sova_role_profiles.model_project_task
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__task_id
+msgid "Task"
+msgstr "المهمة"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__sova_decision__state__task
+msgid "Task created"
+msgstr "أُنشئت المهمة"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_lesson__teacher_id
+msgid "Taught by"
+msgstr "كتبه"
+
+#. module: sova_role_profiles
+#. odoo-python
+#: code:addons/sova_role_profiles/models/decision.py:0
+#: code:addons/sova_role_profiles/models/project_task.py:0
+msgid "The audit log did not answer, so nothing was changed."
+msgstr "لم يستجب سجل التدقيق، لذلك لم يتغير شيء."
+
+#. module: sova_role_profiles
+#: model_terms:ir.actions.act_window,help:sova_role_profiles.decision_action
+msgid ""
+"The board agent proposes decisions here. Only the general manager can "
+"approve them."
+msgstr "يقترح وكيل المجلس القرارات هنا، ولا يعتمدها إلا المدير العام."
+
+#. module: sova_role_profiles
+#. odoo-python
+#: code:addons/sova_role_profiles/models/policy_passage.py:0
+msgid "The policy search is not available right now."
+msgstr "البحث في السياسات غير متاح الآن."
+
+#. module: sova_role_profiles
+#. odoo-python
+#: code:addons/sova_role_profiles/models/decision.py:0
+msgid "This decision is already closed."
+msgstr "أُغلق هذا القرار من قبل."
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_policy_passage__name
+msgid "Title"
+msgstr "العنوان"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,help:sova_role_profiles.field_sova_role_profile__code
+msgid "Used in the scope the policy kernel is asked about"
+msgstr "يُستخدم في النطاق الذي يُسأل عنه الكيرنل"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields.selection,name:sova_role_profiles.selection__sova_decision__state__proposed
+msgid "Waiting for approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__open_activities
+msgid "Waiting for this role"
+msgstr "أعمال بانتظار هذا الدور"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__about
+msgid "What it is about"
+msgstr "موضوع القرار"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_role_profile__mission
+msgid "What the role looks after"
+msgstr "مسؤولية الدور"
+
+#. module: sova_role_profiles
+#: model_terms:ir.ui.view,arch_db:sova_role_profiles.role_profile_form
+msgid "What this role may do"
+msgstr "ما يجوز لهذا الدور"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_project_project__sova_class
+msgid "Work class"
+msgstr "تصنيف العمل"
+
+#. module: sova_role_profiles
+#: model:ir.model.fields,field_description:sova_role_profiles.field_sova_decision__workflow_id
+msgid "Workflow"
+msgstr "مسار العمل"
