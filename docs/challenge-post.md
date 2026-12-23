@@ -24,7 +24,7 @@ I build business software at [Soventra](https://soventraholdings.com), the compa
 
 ## Demo
 
-{% embed https://youtu.be/ddeV97unFvY %}
+{% embed https://youtu.be/hKuz4xt4bRw %}
 
 The office, warehouse and city shots are stock footage; those people have nothing to do with the story. Every software screen is a recording of one run, shortened and zoomed, next to short lines from that run's own records. A script did the typing and pressed the buttons, approvals included. The supplier's answer is part of the story, not a real message.
 
@@ -110,4 +110,4 @@ It runs the real plugin and policies against a small ERP stand-in in memory. The
 - **AI help:** I used an AI coding assistant for the code, the video and this text. The video has no narration. All text is on the screen.
 - **Thanks to** OpenClaw (MIT), Odoo Community (LGPL-3), CISO Assistant by intuitem (AGPL-3.0), Temporal, Langfuse, pgvector, Gemma, LM Studio and Ollama. Footage from Pexels. Music: "Origami" by Scott Buckley, released under CC BY 4.0, www.scottbuckley.com.au.
 
-From Saudi Arabia to the world, with love.
+Made in Saudi Arabia with love, from Saudi Arabia to the world. صنع في السعودية بحب، من السعودية للعالم. [soventraholdings.com](https://soventraholdings.com)

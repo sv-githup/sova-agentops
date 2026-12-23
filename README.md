@@ -9,7 +9,7 @@ It has two workflows on Odoo:
 - **Payments** (the challenge entry). Finance pays matched supplier bills and holds the others. Purchasing asks the supplier, Compliance records a finding, and the Board Reporter proposes decisions.
 - **Operations.** An agent repairs late projects. It was built first and shares the same core.
 
-Built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16), Workshop Wonders track.
+Built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16), Workshop Wonders track. [Film, 2:23](https://youtu.be/hKuz4xt4bRw) · [The entry on DEV](https://dev.to/soventra/would-you-pay-it-the-480000-sar-bill-that-sova-stopped-6fn)
 
 ## Payments: what happens in one run
 
@@ -161,3 +161,5 @@ The company, people and orders in the sample data are made up.
 ## Licence
 
 MIT, except the two Odoo add-ons in `odoo/`, which are LGPL-3. The names and logos of SOVENTRA, SOVA, Tuwaiq AI and Shahin AI are not covered by these licences. Neither are the pictures in `media/`: they are cut from our film. Not affiliated with OpenClaw or Odoo.
+
+Made in Saudi Arabia with love, from Saudi Arabia to the world. صنع في السعودية بحب، من السعودية للعالم. [soventraholdings.com](https://soventraholdings.com)
